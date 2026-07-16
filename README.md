@@ -103,7 +103,20 @@ For the API:
 cd /Users/ltran/vibe-coding/agentic-flight-booking/apps/api
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e .[dev]
+python -m ensurepip --upgrade
+python -m pip install --upgrade pip
+pip install -r requirements-dev.txt
+```
+
+If you already created `.venv` and it feels broken, recreate it first:
+
+```bash
+rm -rf .venv
+python3 -m venv .venv
+source .venv/bin/activate
+python -m ensurepip --upgrade
+python -m pip install --upgrade pip
+pip install -r requirements-dev.txt
 ```
 
 ### Start The Web App
