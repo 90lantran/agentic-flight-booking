@@ -1,0 +1,15 @@
+{
+  "name": "agentic-flight-booking",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:api": "uvicorn app.main:app --reload --app-dir apps/api",
+    "check": "npm run check:types && npm run check:python",
+    "check:types": "npm --workspace apps/web run typecheck",
+    "check:python": "python -m compileall apps/api"
+  }
+}
